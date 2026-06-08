@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人知识库 · AI 问答</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- 侧栏：文档管理 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>Knowledge Base</h1>
+      <span class="subtitle">RAG 问答系统</span>
+    </div>
+
+    <!-- 上传区域 -->
+    <section class="panel">
+      <h2>导入文档</h2>
+      <div class="upload-area" id="uploadArea">
+        <input type="file" id="fileInput" accept=".md,.pdf" hidden>
+        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+          选择文件 (MD/PDF)
+        </button>
+        <span class="hint" id="uploadHint">支持 Markdown、PDF</span>
+      </div>
+      <div class="url-import">
+        <input type="url" id="urlInput" placeholder="输入网页 URL...">
+        <button class="btn btn-secondary" onclick="importURL()">导入</button>
+      </div>
+    </section>
+
+    <!-- 文档列表 -->
+    <section class="panel">
+      <h2>已导入文档 <span id="docCount" class="badge">0</span></h2>
+      <div class="doc-list" id="docList">
+        <div class="empty">暂无文档</div>
+      </div>
+    </section>
+
+    <!-- 统计 -->
+    <section class="panel stats-panel">
+      <h2>知识库统计</h2>
+      <div id="statsContent">加载中...</div>
+    </section>
+
+    <!-- 分块对比入口 -->
+    <section class="panel">
+      <button class="btn btn-primary" style="width:100%" onclick="openCompare()">分块策略对比</button>
+    </section>
+  </aside>
+
+  <!-- 主区域：聊天 -->
+  <main class="chat-area">
+    <div class="chat-header">
+      <h2>AI 问答</h2>
+      <button class="btn btn-sm" onclick="clearChat()">清空对话</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome">
+        <p>上传文档后即可开始提问</p>
+        <p class="hint">支持追问、澄清、来源追溯</p>
+      </div>
+    </div>
+    <div class="chat-input">
+      <textarea id="chatInput" rows="2" placeholder="输入你的问题..." onkeydown="onChatKey(event)"></textarea>
+      <button class="btn btn-primary" onclick="sendMessage()" id="sendBtn">发送</button>
+    </div>
+  </main>
+</div>
+
+<!-- 分块对比对话框 -->
+<div class="modal" id="compareModal" hidden>
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>分块策略对比</h2>
+      <button class="btn-close" onclick="closeCompare()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="compare-input">
+        <textarea id="compareText" rows="6" placeholder="粘贴要对比的文本..."></textarea>
+        <button class="btn btn-primary" onclick="runCompare()">对比分析</button>
+      </div>
+      <div id="compareResult"></div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
